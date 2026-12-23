@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it" class="@@variant@@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="site-version" content="@@version@@">
+<link rel="author" href="https://matteoawi.github.io/">
+<title>17/19 Urban Bistrot Roma · @@variant@@</title>
+<style>@@fonts@@
+@@styles@@</style>
+</head>
+<body id="inizio">
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+ <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+ <symbol id="star" viewBox="0 0 24 24"><path stroke-width="3.5" d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17"/></symbol>
+</svg>
+<a class="skip" href="#menu">Vai al menù</a>
+<header>
+ <a href="#inizio" class="logo" aria-label="17/19 Urban Bistrot, inizio"><img src="@@logo@@" alt="17/19 Urban Bistrot"></a>
+ <nav id="nav" aria-label="Principale">
+  <a href="#menu">Menù</a><a href="#aperitivo">Aperitivo</a><a href="#eventi">Eventi privati</a><a href="#contatti">Orari e contatti</a>
+ </nav>
+ <button class="btn book" data-book><span>Prenota<span class="wide"> un tavolo</span></span><svg class="up"><use href="#arr"/></svg></button>
+ <button class="burger" aria-controls="nav" aria-expanded="false" aria-label="Apri navigazione"><span></span><span></span></button>
+</header>
+<main>
+ <section class="intro" aria-label="17/19 Urban Bistrot Roma">
+  <div class="scene">
+   <div class="frame"><img id="shot" fetchpriority="high" alt=""></div>
+   @@seal@@
+  </div>
+  <div class="copy">
+   <h1>Urban<br><i>Bistrot</i></h1>
+   <p>@@subtitle@@</p>
+   <a class="btn primary" href="#menu">Scopri il menù <svg class="down"><use href="#arr"/></svg></a>
+  </div>
+  <div class="rail">
+   <a class="address" href="https://maps.app.goo.gl/DH48FCh9wvF6mF8p6" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Via di Santa Costanza 17/19, Roma</a>
+   <div class="controls" role="group" aria-label="Galleria del bistrot">
+    <span class="counter" aria-live="polite"></span><span class="track"></span><span>04</span>
+    <button class="circle prev" aria-label="Foto precedente"><svg class="left"><use href="#arr"/></svg></button>
+    <button class="circle next" aria-label="Foto successiva"><svg><use href="#arr"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <div class="strip" aria-label="Momenti della giornata">
+  <a href="#menu" data-cat="0">Colazione</a><svg><use href="#star"/></svg>
+  <a href="#menu" data-cat="1">Pranzo</a><svg><use href="#star"/></svg>
+  <a href="#aperitivo">Aperitivo</a><svg><use href="#star"/></svg>
+  <a href="#menu" data-cat="1">Cena</a><svg><use href="#star"/></svg>
+  <a href="#menu" data-cat="2">Dopocena</a>
+ </div>
+ <section class="section" id="menu">
+  <div class="title">
+   <h2>@@heading@@</h2>
+   <label class="search"><svg><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Cerca nel menù" placeholder="Cerca nel menù"></label>
+  </div>
+  <div class="catalog">
+   <div class="categories" role="group" aria-label="Categorie del menù">
+    <button data-cat="1">Cucina</button><button data-cat="0">Colazione e caffè</button>
+    <button data-cat="2">Drink e vini</button><button data-cat="3">Tè e tisane</button>
+   </div>
+   <div id="list"></div>
+  </div>
+ </section>
+ <section id="aperitivo" class="section">
+  <div class="title"><h2>L’<i>aperitivo</i></h2><p>Chiedi al banco le proposte del giorno.</p></div>
+  <div class="deals"></div>
+ </section>
+ <section id="eventi">
+  <img data-src="carosello4.webp" alt="I tavoli della sala del bistrot" loading="lazy">
+  <div class="event-copy"><h2>Eventi <i>privati</i></h2>
+   <p>Al piano superiore c’è una sala per compleanni, feste di laurea, cene di gruppo e aziendali, aperitivi e cocktail party.</p>
+   <p>Puoi scegliere tra servizio alla carta e catering. La sala dispone di un impianto audio.</p>
+   <a class="btn" target="_blank" rel="noopener" href="https://wa.me/393298252092?text=Ciao%2017%2F19%20Urban%20Bistrot%2C%20vorrei%20organizzare%20un%20evento%20privato">Richiedi un preventivo <svg class="up"><use href="#arr"/></svg></a>
+  </div>
+ </section>
+ <section id="contatti" class="section">
+  <div><h2>Orari</h2><dl>
+   <div><dt>Martedì – Giovedì</dt><dd>08:00 – 00:00</dd></div>
+   <div><dt>Venerdì – Domenica</dt><dd>08:00 – 01:00</dd></div>
+   <div><dt>Lunedì</dt><dd>Chiuso</dd></div>
+  </dl></div>
+  <div><h2>Contatti</h2>
+   <a class="out" target="_blank" rel="noopener" href="https://maps.app.goo.gl/DH48FCh9wvF6mF8p6">Via di Santa Costanza 17/19, Roma<svg class="up"><use href="#arr"/></svg></a>
+   <a class="out" target="_blank" rel="noopener" href="https://wa.me/393298252092">WhatsApp · +39 329 825 2092<svg class="up"><use href="#arr"/></svg></a>
+   <button class="out" data-book>Prenota un tavolo<svg class="up"><use href="#arr"/></svg></button>
+  </div>
+ </section>
+</main>
+<footer><span>© 2026 17/19 Urban Bistrot Roma</span>
+ <a target="_blank" rel="noopener" href="https://instagram.com/1719urban_bistrot">Instagram</a>
+ <a target="_blank" rel="noopener" href="https://www.facebook.com/share/1CfEftFYZn/">Facebook</a>
+ <a href="#inizio" class="circle" aria-label="Torna all’inizio"><svg class="top"><use href="#arr"/></svg></a>
+</footer>
+<dialog id="booking" aria-labelledby="book-title">
+ <button class="circle dismiss" aria-label="Chiudi"><svg><use href="#close"/></svg></button>
+ <h2 id="book-title">Prenota <i>un tavolo</i></h2>
+ <a class="out" target="_blank" rel="noopener" href="https://www.thefork.it/ristorante/urban-bistrot-17-19-r864049">Prenota su TheFork<svg class="up"><use href="#arr"/></svg></a>
+ <a class="out" target="_blank" rel="noopener" href="https://wa.me/393298252092?text=Ciao%2017%2F19%20Urban%20Bistrot%2C%20vorrei%20prenotare">Scrivici su WhatsApp<svg class="up"><use href="#arr"/></svg></a>
+</dialog>
+<dialog id="picture" aria-labelledby="caption">
+ <button class="circle dismiss" aria-label="Chiudi foto"><svg><use href="#close"/></svg></button>
+ <img alt=""><p id="caption"></p>
+</dialog>
+<script>
+const photos=@@photos@@;
+const slides=@@slides@@;
+const menuData=@@menu@@;
+const deals=@@deals@@;
+@@actions@@
+</script>
+<!-- @@licenses@@ -->
+</body></html>

@@ -1,0 +1,233 @@
+*{box-sizing:border-box}
+:root{--paper:#f8f3e8;--ink:#271b12;--wine:#47261f;--accent:#7b3221;--edge:clamp(24px,6.1vw,132px);--head:92px;--rule:color-mix(in srgb,currentColor 24%,transparent);--small:clamp(14px,1.05vw,17px);--radius:2px;scroll-padding-top:var(--head);scrollbar-color:var(--wine) var(--paper);scroll-behavior:smooth}
+.Giorno{--paper:#fff1d2;--ink:#361d14;--wine:#b92715;--accent:var(--wine);--radius:50px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.53 DM,sans-serif}
+h1,h2,h3,h4,p,dl,dd{margin:0}
+::selection{background:var(--wine);color:var(--paper)}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+a,button{color:inherit;font:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,input{padding:0;border:0;background:none;color:inherit;font:inherit}
+svg:not(.seal){width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.icons{position:absolute;width:0;height:0}
+.up{transform:rotate(-45deg)}.down{transform:rotate(90deg)}.left{transform:rotate(180deg)}.top{transform:rotate(-90deg)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.skip{position:fixed;left:8px;top:-100px;background:var(--paper);padding:10px;z-index:10}
+.skip:focus{top:8px}
+header,.rail,nav,.btn,.circle,.address,.controls,.strip,.title,.search,summary,.out,dl div,footer{display:flex;align-items:center}
+header{height:var(--head);position:fixed;inset:0 0 auto;z-index:5;padding:0 var(--edge);justify-content:space-between;font-size:var(--small);transition:background .22s}
+.Sera header{color:var(--paper);border-bottom:1px solid #fff3}
+.Sera header.solid,.Sera header.open{background:#21160f}
+.Giorno header{color:var(--wine);background:var(--paper);border-bottom:1.5px solid}
+.logo{width:clamp(94px,8.2vw,138px);aspect-ratio:2.05;overflow:hidden}
+.logo img{height:auto;transform:translateY(-25%)}
+.Sera .logo img{filter:brightness(0) invert(96%) sepia(10%) saturate(363%)}
+.Giorno .logo img{filter:brightness(0) saturate(100%) invert(19%) sepia(74%) saturate(3219%) hue-rotate(354deg) brightness(87%) contrast(89%)}
+nav{gap:clamp(20px,3vw,60px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav a,.address,footer a:not(.circle),.strip a,.reset{text-underline-offset:5px}
+.Giorno nav,.Giorno .btn,.Giorno .address,.Giorno .categories{font-weight:800;text-transform:uppercase;letter-spacing:.035em;font-size:clamp(13px,1vw,17px)}
+.btn{background:var(--wine);color:var(--paper);width:fit-content;padding:0 25px;min-height:54px;gap:21px;justify-content:center;border-radius:var(--radius);font-weight:700;font-size:var(--small);transition:background .2s,color .2s}
+.Sera :is(.book,.primary),#eventi .btn{background:var(--paper);color:var(--ink)}
+.Giorno #eventi .btn{color:var(--wine)}
+.btn.book{min-height:45px;padding:0 20px;gap:13px}
+.burger,.Sera .strip{display:none}
+.intro{position:relative;isolation:isolate}
+.Sera .intro{background:#20140e;color:var(--paper);min-height:max(735px,100svh);display:flex;align-items:center;padding:calc(var(--head) + 32px) var(--edge) 117px}
+.Sera .scene,.Sera .frame,.Sera .scene:after{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.Sera .scene:after{content:"";background:linear-gradient(90deg,rgba(13,8,4,.86),rgba(17,9,4,.49) 36%,rgba(19,12,4,.02) 76%),linear-gradient(0deg,#100904a8,transparent 28%,transparent 77%,#100904a1)}
+.Sera #shot{object-position:center 55%}
+h1,h2{font:500 clamp(62px,6.3vw,106px)/1 Sera,Georgia,serif;letter-spacing:-.04em}
+.Sera h1{font-size:clamp(130px,min(13.2vw,20.8svh),250px);line-height:.77;margin-left:-.035em}
+.Sera h1 i{padding-left:.21em}
+.copy p{font-size:clamp(17px,1.35vw,23px);line-height:1.48;max-width:22em;text-wrap:pretty;margin:clamp(26px,4svh,56px) 0 28px}
+.Sera .copy p{font-weight:450}
+.rail{justify-content:space-between;gap:18px}
+.Sera .rail{position:absolute;bottom:32px;left:var(--edge);right:var(--edge)}
+.address{font-size:var(--small);gap:10px}
+.controls{font-size:13px;gap:12px;font-variant-numeric:tabular-nums;letter-spacing:.08em}
+.track{width:92px;height:1px;background:color-mix(in srgb,currentColor 40%,transparent)}
+.track:before{content:"";display:block;width:var(--pos);height:2px;background:currentColor;transition:width .24s}
+.circle{width:46px;height:46px;justify-content:center;border:1px solid color-mix(in srgb,currentColor 65%,transparent);border-radius:50%;transition:background .2s,color .2s}
+.prev{margin-left:14px}
+.Giorno .intro{color:var(--wine);display:grid;grid-template-columns:46% 49%;justify-content:space-between;align-items:center;max-width:1900px;margin:auto;padding:calc(var(--head) + clamp(32px,5svh,88px)) var(--edge) 28px}
+.Giorno .scene{position:relative;grid-area:1/2;height:clamp(520px,min(46vw,68svh),820px)}
+.Giorno .frame{overflow:hidden;border-radius:50% 50% 0 0 / 48% 48% 0 0;background:#edd1a8;height:100%}
+.Giorno #shot{object-position:49% 52%}
+.seal{width:27%;height:auto;position:absolute;top:10%;left:-8%;transform:rotate(-16deg)}
+.Giorno h1,.Giorno h2,.strip{font:400 clamp(58px,5.9vw,108px)/1.04 Giorno,sans-serif;text-transform:uppercase;letter-spacing:-.012em}
+.Giorno h1{font-size:clamp(112px,min(11.9vw,18.3svh),222px);line-height:1}
+.Giorno i{font-style:normal}
+.Giorno .copy p{color:var(--ink);font-weight:550;margin:24px 0 26px;max-width:21em}
+.Giorno .rail{grid-column:1/-1;margin-top:22px}
+.Giorno .circle{border-width:1.5px}
+.strip{background:var(--wine);color:var(--paper);padding:22px var(--edge);justify-content:space-between;font-size:clamp(23px,2.4vw,48px)}
+.strip svg{width:1em;height:1em}
+.section{padding:clamp(70px,7vw,138px) var(--edge);max-width:1900px;margin:auto}
+.title{justify-content:space-between;margin-bottom:50px;gap:25px}
+.section h2,.categories,summary{color:var(--wine)}
+.search{width:clamp(245px,23vw,370px);gap:14px;border-bottom:1px solid;padding:13px 0}
+input{width:100%;min-width:0;caret-color:var(--wine)}
+input::placeholder{color:var(--ink);opacity:.8}
+.search:focus-within{box-shadow:0 1px var(--wine)}
+input:focus{outline:none}
+.catalog{display:grid;grid-template-columns:25% 1fr;gap:6%;align-items:start}
+.categories{display:grid;align-content:start;position:sticky;top:calc(var(--head) + 28px)}
+.categories button{text-align:left;padding:15px 0;border-bottom:1px solid var(--rule);font-weight:650;font-size:clamp(16px,1.36vw,22px)}
+.categories [aria-pressed=true]:after{content:"";display:inline-block;width:9px;height:9px;background:currentColor;border-radius:50%;margin:0 0 2px 14px}
+.categories [aria-pressed=true]{color:var(--accent);border-color:currentColor}
+.Giorno .catalog{display:block}
+.Giorno .categories{position:static;display:flex;gap:12px;flex-wrap:wrap;margin-bottom:35px}
+.Giorno .categories button{padding:12px 25px;border:1.5px solid var(--wine);border-radius:40px}
+.Giorno .categories [aria-pressed=true]{background:var(--wine);color:var(--paper)}
+.Giorno .categories [aria-pressed=true]:after{display:none}
+details{border-top:1px solid var(--rule)}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{list-style:none;padding:22px 0;justify-content:space-between;font:500 clamp(30px,2.6vw,48px)/1.1 Sera,serif;cursor:pointer;gap:14px}
+summary::-webkit-details-marker{display:none}
+.toggle{width:20px;height:2px;background:currentColor;flex:none}
+.toggle:after{content:"";display:block;width:100%;height:100%;background:currentColor;transform:rotate(90deg)}
+[open] .toggle:after{display:none}
+.Giorno summary{font:400 clamp(24px,2.6vw,44px)/1.2 Giorno,sans-serif;text-transform:uppercase}
+.dish{display:flex;gap:22px;align-items:center;padding:20px 0;border-top:1px solid var(--rule)}
+.dish:last-child{margin-bottom:15px}
+.thumb{display:block;width:90px;aspect-ratio:1.15;flex:none;overflow:hidden;cursor:zoom-in}
+.thumb img{transition:transform .35s}
+h4{font-size:clamp(17px,1.28vw,23px);line-height:1.3}
+.words p,.words small{display:block;margin-top:5px;font-size:clamp(14px,1.04vw,17px);max-width:62ch}
+.price{margin-left:auto;font-weight:750;white-space:normal;text-align:right;font-size:var(--small);font-variant-numeric:tabular-nums;flex:none;max-width:30%}
+.reset{color:var(--accent);font-weight:700;text-decoration:underline;min-height:44px}
+#aperitivo{border-top:1px solid var(--rule)}
+.deals{display:grid;grid-template-columns:repeat(3,1fr);gap:50px 2.8vw}
+.deal{display:grid;grid-template-columns:1fr auto;gap:17px 10px;align-content:start}
+.deal .price{white-space:nowrap;max-width:none;font-size:18px}
+.deal .thumb{width:100%;grid-column:1/-1;aspect-ratio:1.35}
+.Giorno .deal .thumb{border-radius:50% 50% 0 0 / 65% 65% 0 0}
+#eventi{display:grid;grid-template-columns:1fr 1fr;background:var(--wine);color:var(--paper)}
+#eventi img{min-height:100%;max-height:680px}
+.event-copy{padding:var(--edge);align-self:center}
+.event-copy p{margin-top:20px;max-width:44ch;font-size:clamp(16px,1.2vw,21px)}
+.event-copy a{margin-top:30px}
+#contatti{display:grid;grid-template-columns:1fr 1fr;gap:9vw}
+#contatti h2,dialog h2{margin-bottom:30px}
+.out,dl div{gap:8px;justify-content:space-between;width:100%;border-bottom:1px solid var(--rule);min-height:60px;font-size:clamp(15px,1.26vw,22px);font-weight:600;line-height:1.35;padding:9px 0}
+dd{white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{padding:29px var(--edge);gap:25px;border-top:1px solid var(--rule);font-size:var(--small)}
+footer span{margin-right:auto}
+dialog{background:var(--paper);color:var(--ink);width:min(92vw,540px);padding:65px 36px 36px;border:0;max-height:90svh}
+dialog::backdrop{background:#170d07cc}
+body:has(dialog[open]){overflow:hidden}
+dialog h2,.Giorno dialog h2{font-size:clamp(38px,4vw,56px);color:var(--wine)}
+.dismiss{position:absolute;right:13px;top:13px;background:var(--paper);width:42px;height:42px}
+#picture{padding:0;width:fit-content;max-width:min(94vw,900px)}
+#picture img{width:auto;height:auto;max-height:74svh;max-width:100%;margin:auto}
+#caption{padding:13px 20px;text-align:center}
+@media(hover:hover){
+ nav a:hover,.address:hover,footer a:not(.circle):hover,.strip a:hover,.out:hover,.categories button:hover{text-decoration:underline;text-underline-offset:5px}
+ .btn:hover,.Giorno #eventi .btn:hover{background:var(--ink);color:var(--paper)}
+ .Sera :is(.primary,.book):hover,#eventi .btn:hover{background:#ebc297;color:var(--ink)}
+ .circle:hover{color:var(--paper);background:var(--wine)}
+ .Sera .controls .circle:hover{background:var(--paper);color:var(--ink)}
+ .thumb:hover img{transform:scale(1.05)}
+}
+
+@media(max-width:1050px){
+ :root{--edge:4.7vw;--head:78px}
+ .wide{display:none}
+ .Giorno .scene{height:52vw}
+ .Giorno h1{font-size:12vw}
+ .Sera h1{font-size:15.5vw}
+ .Giorno .copy p{font-size:16px}
+ .Sera .intro{min-height:max(690px,94svh)}
+ .deals{grid-template-columns:repeat(2,1fr)}
+ #contatti{gap:5vw}
+}
+@media(max-width:840px){
+ :root{--head:70px;--edge:5.5vw}
+ .logo{width:82px}
+ .btn.book{margin-left:auto;min-height:40px;padding:0 16px;gap:8px;font-size:13px}
+ .burger{display:grid;align-content:center;justify-content:end;gap:7px;width:46px;height:46px;margin-left:4px}
+ .burger span{width:26px;height:1.75px;background:currentColor}
+ .open .burger span:first-child{transform:translateY(4.375px) rotate(45deg)}
+ .open .burger span:last-child{transform:translateY(-4.375px) rotate(-45deg)}
+ nav{display:none;position:absolute;inset:100% 0 auto;transform:none;padding:15px var(--edge) 32px;background:inherit;border-bottom:1px solid var(--rule)}
+ .open nav{display:grid;gap:0}
+ nav a{padding:14px 0;border-top:1px solid var(--rule);font-size:18px}
+ .Sera .intro{min-height:max(680px,100svh)}
+ .Sera h1{font-size:clamp(115px,18vw,146px)}
+ .Giorno .copy p{margin:18px 0 22px}
+ .Giorno .scene{height:55vw}
+ .Giorno .rail{margin-top:24px}
+ .title{margin-bottom:26px}
+ .catalog{display:block}
+ .categories,.Giorno .categories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;position:static;margin-bottom:26px}
+ .categories button,.Giorno .categories button{font-size:14px;padding:10px 6px;min-height:46px;text-align:center;border:1px solid}
+ .categories [aria-pressed=true]:after{display:none}
+ .categories [aria-pressed=true]{background:var(--wine);color:var(--paper)}
+ .dish{gap:14px}
+ .deal{display:block}
+ .deal .thumb{margin-bottom:15px}
+ .deal .price{display:block;font-size:16px;text-align:left;margin-top:8px}
+ #eventi,#contatti{grid-template-columns:1fr}
+ #eventi img{height:45vw;min-height:0}
+ .event-copy{padding-block:52px}
+ #contatti{gap:55px}
+ #contatti h2{margin-bottom:20px}
+ .controls{gap:8px}
+ .prev{margin-left:4px}
+ .track{width:54px}
+}
+@media(max-width:680px){
+ :root{--edge:6vw}
+ .Sera .intro{padding-top:calc(var(--head) + 60px);padding-bottom:144px;align-items:flex-end;min-height:max(660px,100svh)}
+ .Sera #shot{object-position:68% 50%}
+ .Sera .scene:after{background:linear-gradient(0deg,#100903ed,rgba(16,9,3,.54) 51%,rgba(16,9,3,.13) 83%,#100903a8),linear-gradient(90deg,#12090588,transparent 90%)}
+ .Sera h1{font-size:clamp(96px,min(27vw,14.5svh),138px)}
+ .Sera .copy p{margin:27px 0 22px;font-size:16px;max-width:20em}
+ .btn{min-height:49px;gap:16px;padding:0 20px}
+ .rail,.Sera .rail{bottom:18px;gap:16px;flex-direction:column-reverse;align-items:stretch}
+ .controls{width:100%;gap:11px}
+ .prev{margin-left:auto}
+ .track{width:24vw}
+ .circle{width:43px;height:43px}
+ .address,.Giorno .address{font-size:13px;letter-spacing:0;gap:6px;min-height:32px;text-transform:none;font-weight:550}
+ .address svg{width:17px}
+ .Giorno .intro{display:flex;flex-direction:column;padding:calc(var(--head) + 26px) var(--edge) 12px}
+ .Giorno .copy{display:contents}
+ .Giorno h1{order:1;font-size:15.9vw;white-space:nowrap;letter-spacing:-.02em}
+ .Giorno h1 br{display:none}
+ .Giorno h1 i{margin-left:.14em}
+ .Giorno .scene{order:2;width:100%;height:clamp(245px,77vw,445px);margin-top:18px}
+ .Giorno .frame{border-radius:50% 50% 0 0 / 55% 55% 0 0}
+ .seal{width:28%;top:2%;left:-2%}
+ .Giorno .copy p{order:3;max-width:23em;text-align:center;margin:15px 0;font-size:16px}
+ .Giorno .primary{order:4;align-self:stretch;width:100%}
+ .Giorno .rail{order:5;width:100%;margin-top:12px;flex-direction:row;align-items:center;justify-content:space-between}
+ .Giorno .controls{gap:6px;width:auto}
+ .Giorno .controls span{display:none}
+ .Giorno .address{max-width:175px}
+ .strip{padding-block:16px;font-size:4.1vw}
+ .strip svg{width:.68em;height:.68em}
+ .section{padding-block:50px}
+ .title{align-items:flex-start;flex-direction:column;gap:16px}
+ h2,.Giorno h2{font-size:clamp(44px,13vw,68px)}
+ .search{width:100%}
+ .Giorno .categories button{font-size:12px}
+ .dish{display:grid;align-items:start;grid-template-columns:auto 1fr;gap:6px 13px;padding:16px 0}
+ .dish .words,.dish .price{grid-column:2}
+ .dish:not(:has(.thumb)) .words,.dish:not(:has(.thumb)) .price{grid-column:1/-1}
+ .dish .price{text-align:left;margin:0;max-width:100%}
+ .dish .thumb{grid-row:1/3;width:68px;aspect-ratio:1}
+ summary{font-size:27px}
+ .deals{grid-template-columns:1fr;gap:30px}
+ .deal .thumb{aspect-ratio:1.55}
+ .deal h4{font-size:20px}
+ #eventi img{height:60vw}
+ .event-copy a{font-size:13px}
+ footer{display:grid;grid-template-columns:auto auto 1fr;gap:18px}
+ footer span{grid-column:1/-1}
+ footer .circle{justify-self:end}
+ dialog{padding:70px 23px 30px}
+}
+@media(prefers-reduced-motion:reduce){
+ :root{scroll-behavior:auto}
+ *{transition:none!important}
+}
