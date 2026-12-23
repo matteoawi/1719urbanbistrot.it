@@ -8,18 +8,20 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
   
-  <div class="gtranslate_wrapper"></div>
+  <link rel="preload" as="image" href="media/aperitivo-frittini.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/font/cormorant-garamond-latin-500-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/font/cormorant-garamond-latin-500-italic.woff2">
 <script>window.gtranslateSettings = {"default_language":"it","detect_browser_language":true,"languages":["it","en","fr","es","pt","ru","ar","uk","pl","nl","de"],"wrapper_selector":".gtranslate_wrapper"}</script>
 <script src="https://cdn.gtranslate.net/widgets/latest/float.js" defer></script>
   
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0b'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Montserrat,Arial' font-size='28' fill='%23fff'%3E17%2F19%3C/text%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="https://cdn.shopify.com/s/files/1/0887/8332/3459/files/1719logobianco.svg?v=1755104086">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-dark.svg">
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'"/>
 
   <style>
     /* ===== VARIABLES & BASE STYLES ===== */
@@ -27,8 +29,8 @@
 
     :root {
       --menu-blur: 18px; --menu-dim: 0.68;
-      --bg: #ffffff; --fg: #0b0b0b; --muted: #6b7280; --line: #e5e7eb;
-      --accent: #c23331; --accent-fg: #ffffff;
+      --bg: #ffffff; --fg: #0b0b0b; --muted: #5f6673; --line: #e5e7eb;
+      --accent: #c23331; --accent-text: #ae2927; --accent-fg: #ffffff;
       --chip: #f4f4f5; --chip-fg: #0b0b0b;
       --radius: 16px; --pad: clamp(16px, 4vw, 32px); --max: 1120px;
       --header-h: 64px;
@@ -36,30 +38,30 @@
 
     @media (prefers-color-scheme: dark) {
       html[data-theme="auto"] {
-        --bg: #0b0b0b; --fg: #ffffff; --muted: #9ca3af; --line: #1f1f1f;
+        --bg: #0b0b0b; --fg: #ffffff; --muted: #a7afbe; --accent-text: #ff9188; --line: #1f1f1f;
         --chip: #121212; --chip-fg: #e5e7eb;
       }
     }
 
     html[data-theme="light"] {
-      --bg: #ffffff; --fg: #0b0b0b; --muted: #6b7280; --line: #e5e7eb;
+      --bg: #ffffff; --fg: #0b0b0b; --muted: #5f6673; --line: #e5e7eb;
       --chip: #f4f4f5; --chip-fg: #0b0b0b;
     }
 
     html[data-theme="dark"] {
-      --bg: #0b0b0b; --fg: #ffffff; --muted: #9ca3af; --line: #1f1f1f;
+      --bg: #0b0b0b; --fg: #ffffff; --muted: #a7afbe; --accent-text: #ff9188; --line: #1f1f1f;
       --chip: #121212; --chip-fg: #e5e7eb;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { margin: 0; max-width: 100%; overflow-x: hidden; scrollbar-gutter: stable both-edges; }
+    html, body { margin: 0; max-width: 100%; overflow-x: clip; }
     body { background: var(--bg); color: var(--fg); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
     img { max-width: 100%; display: block; }
     .container { max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
     section { padding: 20px 0; }
     .grid { display: grid; gap: 16px; }
     .grid-2 { grid-template-columns: 1fr; }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); }
     .only-desktop { display: none; }
     .only-mobile { display: inline-flex; }
 
@@ -81,7 +83,7 @@
       background: transparent;
       border-bottom: 0;
       z-index: 100;
-      transition: all 0.3s ease;
+      transition: background-color .18s ease;
     }
 
     header.header--solid {
@@ -298,6 +300,13 @@
 
     /* ===== FULLSCREEN MENU ===== */
     .sheet {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      max-width: none;
+      max-height: none;
+      padding: 0;
+      border: 0;
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, .68);
@@ -309,6 +318,7 @@
       color: #fff;
     }
 
+    .sheet::backdrop { background: transparent; }
     .sheet.active {
       opacity: 1;
       pointer-events: auto;
@@ -318,7 +328,7 @@
       position: absolute;
       inset: 0;
       display: grid;
-      grid-template-rows: auto 1fr;
+      grid-template-rows: minmax(0, 1fr);
       align-items: start;
     }
 
@@ -345,7 +355,9 @@
       display: grid;
       place-items: center;
       height: 100%;
-      padding: 28px;
+      align-content: safe center;
+      padding: 60px 16px 16px;
+      overscroll-behavior: contain;
       opacity: 0;
       transform: translateY(6px) scale(.99);
       overflow: auto;
@@ -406,8 +418,19 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    body.menu-open { overflow: hidden; }
-    body.menu-open > :not(.sheet) { filter: blur(10px) saturate(1.06); transition: filter .25s ease; transform: translateZ(0); }
+    html.menu-open { overflow: hidden; }
+    @media (max-height: 700px) {
+      .sheet__list { gap: 4px; }
+      .sheet__list a { font-size: 1.2rem; padding-block: 7px; }
+      .sheet__booking, .sheet__cta { margin-top: 10px; }
+    }
+    @media (min-width: 480px) and (max-height: 520px) {
+      .sheet__inner { grid-template-columns: auto auto; justify-content: center; gap: 8px 18px; padding: 12px 64px; }
+      .sheet__list { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; width: 100%; }
+      .sheet__booking, .sheet__cta { margin: 0; }
+      .sheet__list a { font-size: 1.1rem; padding: 8px; }
+      .sheet__booking .thefork-logo { width: 68px; }
+    }
 
     /* ===== HERO SECTION ===== */
     @font-face {
@@ -430,8 +453,7 @@
       font-display: swap;
     }
 
-    /* Let the cover run to the edges without changing the container width. */
-    html:has(.hero-view), body:has(.hero-view) { scrollbar-gutter: auto; }
+
     .hero { padding: 0; }
     .hero-view {
       --cream: #f9f3e7;
@@ -504,6 +526,7 @@
     .hero-actions { flex-wrap: wrap; gap: clamp(14px, 5vw, 28px); }
     .hero-view a { color: inherit; text-decoration: none; gap: 9px; }
     .hero-view .hero-menu-cta {
+      min-height: 46px;
       border-radius: 2px;
       background: var(--cream);
       color: #271b12;
@@ -512,7 +535,7 @@
       gap: 18px;
       font-weight: 700;
     }
-    .hero-menu-cta:hover { background: #ebc297; }
+    @media (hover: hover) { .hero-menu-cta:hover { background: #ebc297; } }
     .hero-book { min-height: 44px; font-weight: 700; }
     .hero-view a:not(.hero-menu-cta):hover { text-decoration: underline; text-underline-offset: 5px; }
     .hero-view :focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; }
@@ -546,7 +569,7 @@
       touch-action: manipulation;
     }
     .hero-controls button:first-of-type { margin-left: 12px; }
-    .hero-controls button:hover { color: #271b12; background: var(--cream); }
+    @media (hover: hover) { .hero-controls button:hover { color: #271b12; background: var(--cream); } }
     @media (prefers-reduced-motion: reduce) {
       .hero-photos img, .hero-track::before { transition: none; }
     }
@@ -554,26 +577,34 @@
     /* Contrast only while the original transparent navigation covers the photo. */
     header:not(.header--solid) .nav-desktop a:not(.pill) { color: #fff; opacity: 1; }
     header:not(.header--solid) .brand img { filter: brightness(0) invert(1); }
-    header:not(.header--solid) .nav-desktop .pill { opacity: 1; }
-    header:not(.header--solid) .nav-desktop .pill--accent { color: white; }
-    header:not(.header--solid) .nav-desktop .pill--thefork { color: #007a5a; }
+    header .nav-desktop .pill { opacity: 1; }
+    header .nav-desktop .pill--accent { color: white; }
+    header .nav-desktop .pill--thefork { color: #007a5a; }
     @media (min-width: 980px) {
       .hero-view .hero-book { display: none; }
-      header:not(.header--solid) .container { max-width: 1440px; }
-      header:not(.header--solid) .nav-desktop--right {
+      header .container { max-width: 1440px; }
+      header .nav-desktop--right {
         gap: clamp(7px, 1vw, 18px);
         font-size: clamp(14px, 1.2vw, 16px);
       }
-      header:not(.header--solid) .thefork-cta__action { min-width: 6.5em; }
-      header:not(.header--solid) .thefork-cta { padding-inline: 10px; }
+      header .thefork-cta__action { min-width: 6.5em; }
+      header .thefork-cta { padding-inline: 10px; }
     }
     @media (min-width: 980px) and (max-width: 1120px) {
-      header:not(.header--solid) .nav-desktop--right { gap: 8px; }
-      header:not(.header--solid) .thefork-logo { width: 58px; }
+      header .nav-desktop--right { gap: 8px; }
+      header .nav-desktop--right .pill { padding-inline: 8px; }
+      header .nav-desktop--right .thefork-cta__action { min-width: 6em; }
+      header nav { column-gap: 18px; }
+      header .thefork-logo { display: none; }
+      header .thefork-cta { min-height: 44px; }
+    }
+    @media (max-width: 340px) {
+      header nav { column-gap: 4px; }
+      .header-actions { gap: 4px; }
     }
     @media (max-aspect-ratio: 1/1) {
       .hero-panel { align-self: end; }
-      .hero-panel h1 { font-size: min(26.5vw, 16.5dvh); }
+      .hero-panel h1 { font-size: min(26.5vw, 16.5vh); font-size: min(26.5vw, 16.5dvh); }
       .hero-photos img:first-child { object-position: 68% 50%; }
       .hero-photos::after {
         background:
@@ -582,7 +613,8 @@
       }
     }
     @media (max-width: 660px) {
-      .hero-view { --gap: clamp(12px, 2.7dvh, 24px); }
+      .hero-view { --gap: clamp(12px, 2.7vh, 24px); }
+      @supports (height: 1dvh) { .hero-view { --gap: clamp(12px, 2.7dvh, 24px); } }
       .hero-panel p { max-width: 20em; }
       .hero-rail { flex-direction: column-reverse; gap: 10px; align-items: stretch; }
       .hero-track { width: 24vw; }
@@ -592,7 +624,7 @@
     }
     @media (max-height: 560px) {
       .hero-view { --gap: 12px; }
-      .hero-panel h1 { font-size: min(14.5vw, 19dvh); line-height: .9; }
+      .hero-panel h1 { font-size: min(14.5vw, 19vh); font-size: min(14.5vw, 19dvh); line-height: .9; }
       .hero-panel i { display: inline; padding: 0; }
       .hero-panel p { margin: 12px 0; max-width: 30em; font-size: 15px; line-height: 1.3; }
       .hero-view .hero-menu-cta { min-height: 44px; }
@@ -608,7 +640,7 @@
     @media (max-height: 340px) {
       .hero-view { --gap: 7px; }
       .hero-panel p { margin: 7px 0; font-size: 14px; }
-      .hero-panel h1 { font-size: min(14vw, 16dvh); }
+      .hero-panel h1 { font-size: min(14vw, 16vh); font-size: min(14vw, 16dvh); }
     }
     @media (max-width: 360px) {
       .hero-view { --edge: 16px; }
@@ -638,9 +670,9 @@
       margin-bottom: 10px;
     }
 
-    .block-title h3 {
+    .block-title h2 {
       font-family: 'Montserrat', system-ui, sans-serif;
-      font-size: 1rem;
+      font-size: 1.125rem;
       margin: 0;
       letter-spacing: .02em;
     }
@@ -653,7 +685,7 @@
 .time-cards {
   display: grid;
   /* passa a 2 colonne solo quando ogni card può avere almeno 260px */
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
   margin-top: 6px;
   /* evita overflow delle card in grid */
@@ -789,7 +821,7 @@
     }
 
     .menu-acc--category > summary.menu-sum h3 {
-      font-size: 1.12rem;
+      font-size: clamp(1rem, 4.65vw, 1.12rem);
     }
 
     .menu-acc--group > summary.menu-sum .group-title {
@@ -912,13 +944,14 @@
       border-radius: 999px;
       border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--line));
       background: color-mix(in oklab, var(--accent) 9%, var(--bg));
-      color: var(--accent);
+      color: var(--accent-text);
       font-size: .68rem;
       font-weight: 900;
       letter-spacing: .04em;
       line-height: 1;
       text-transform: uppercase;
-      white-space: nowrap;
+      max-width: 100%;
+      white-space: normal;
     }
 
     .menu-item .mi-desc {
@@ -934,7 +967,7 @@
     .price {
       display: inline-block;
       flex: 0 1 auto;
-      color: var(--accent);
+      color: var(--accent-text);
       font-weight: 800;
       max-width: min(48%, 230px);
       padding: 4px 8px;
@@ -1261,7 +1294,7 @@
     .bouncer .lbl { transition: color .2s; }
 
     .bouncer.up-lit .lbl {
-      color: var(--accent);
+      color: var(--accent-text);
       text-shadow: 0 0 10px color-mix(in oklab, var(--accent) 40%, transparent);
     }
 
@@ -1306,14 +1339,17 @@
       }
     }
 
+    @media (max-width: 340px) {
+      #gt_float_wrapper { left: 8px !important; }
+    }
+
     /* ===== REVEAL ANIMATIONS ===== */
+    .has-reveal .reveal:not(.active) { opacity: 0; transform: translateY(16px); }
     .reveal {
-      opacity: 0;
-      transform: translateY(16px);
       transition: opacity .5s ease, transform .5s ease;
     }
 
-    .reveal.active { opacity: 1; transform: translateY(0); }
+    .reveal.active { opacity: 1; transform: none; }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { transition: none !important; }
@@ -1420,6 +1456,8 @@
       border-radius: 16px;
       max-width: min(920px, 96vw);
       max-height: 90vh;
+      max-height: 90dvh;
+      overflow: auto;
       padding: 10px;
       will-change: transform;
       transform: translateZ(0);
@@ -1429,6 +1467,7 @@
       display: block;
       max-width: 100%;
       max-height: 72vh;
+      max-height: min(72dvh, 90dvh - 60px);
       border-radius: 12px;
       object-fit: cover;
       image-rendering: auto;
@@ -1463,11 +1502,12 @@
       margin-top: 16px;
     }
 
-    .private-events h4 {
+    .private-events h3 {
+      font-size: 1rem;
       margin: 0 0 12px;
       font-family: 'Montserrat', system-ui, sans-serif;
       font-weight: 900;
-      color: var(--accent);
+      color: var(--accent-text);
     }
 
     .private-events-grid {
@@ -1515,7 +1555,31 @@
     }
 
     /* ===== MENU ACCORDIONS GRID ===== */
-    #menuAccordions { grid-template-columns: 1fr; }
+    #menuAccordions { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    #menuAccordions > details { margin: 0; min-width: 0; }
+    .menu-sum__copy, .group-title-wrap, .card, .sheet__booking, .menu-body, .mi-main { min-width: 0; overflow-wrap: anywhere; }
+    .block-title { flex-wrap: wrap; column-gap: 8px; }
+    .thefork-booking, .thefork-cta { max-width: 100%; }
+    .time-card > strong { flex: none; white-space: nowrap; margin-left: auto; }
+    .time-card .i { flex: none; }
+    .time-card { flex-wrap: wrap; gap: 6px; }
+    .menu-jump__btn { min-height: 44px; }
+    .menu-jump__btn:focus-visible { outline-offset: -4px; }
+    @media (max-width: 580px) and (min-height: 521px) {
+      .menu-jump { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5px; }
+      .menu-jump__btn { padding: 5px; font-size: clamp(.78rem, 3.7vw, .92rem); overflow-wrap: anywhere; }
+    }
+    @media (max-width: 360px) {
+      .private-events { padding: 12px; }
+      .thefork-logo { width: 68px; }
+      .menu-acc--category > summary.menu-sum h3 { font-size: 1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sheet, .sheet.active .sheet__inner, .sheet.active .sheet__list a, header, .menu-sum .chev {
+        transition: none;
+        animation: none;
+      }
+    }
 
     @media (max-width: 520px) {
       details.menu-acc { padding: 10px; }
@@ -1554,14 +1618,18 @@
       .price { max-width: 100%; }
     }
 
+    @media (max-width: 319px) {
+      .menu-item.has-photo { grid-template-columns: minmax(0, 1fr); }
+    }
+
     @media (min-width: 980px) {
-      #menuAccordions { grid-template-columns: 1fr 1fr; }
+      #menuAccordions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   
 /* ===== APERITIVO – DEAL CARDS ===== */
 .deals-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
   gap: 12px;
 }
 
@@ -1582,6 +1650,7 @@
 }
 
 .deal-title {
+  font-size: 1rem;
   margin: 0;
   font-weight: 600;
   letter-spacing: .1px;
@@ -1608,12 +1677,10 @@
 
 #aperitivo .block-title .meta {
   font-size: .95rem;
-  opacity: .8;
 }
 
 .deals-note.meta {
   margin-top: 8px;
-  opacity: .75;
   font-size: .9rem;
 }
 
@@ -1641,8 +1708,9 @@ html.lang-it .desc--auto { display: none !important; }
 
 
 </style>
-<meta name="site-version" content="1.0.3-rc.1"></head>
+<meta name="site-version" content="1.0.3"></head>
 <body>
+  <div class="gtranslate_wrapper"></div>
   <!-- Header -->
   <header>
     <div class="container">
@@ -1652,9 +1720,9 @@ html.lang-it .desc--auto { display: none !important; }
           <li><a href="#private">Eventi privati</a></li>
         </ul>
 
-        <a class="brand" href="#">
-          <img class="logo-light" src="https://cdn.shopify.com/s/files/1/0887/8332/3459/files/1719logooo.svg?v=1755102480" alt="17/19 Urban Bistrot - Logo"/>
-          <img class="logo-dark" src="https://cdn.shopify.com/s/files/1/0887/8332/3459/files/1719logobianco.svg?v=1755104086" alt="17/19 Urban Bistrot - Logo (dark)"/>
+        <a class="brand" href="#" aria-label="17/19 Urban Bistrot, torna in alto">
+          <img class="logo-light" src="assets/logo-light.svg" alt="17/19 Urban Bistrot - Logo"/>
+          <img class="logo-dark" src="assets/logo-dark.svg" alt="17/19 Urban Bistrot - Logo (dark)"/>
         </a>
 
         <ul class="nav-desktop nav-desktop--right">
@@ -1672,14 +1740,14 @@ html.lang-it .desc--auto { display: none !important; }
 
         <div class="header-actions only-mobile">
           <button id="themeToggleM" class="toggle" aria-label="Tema: automatico"></button>
-          <button class="menu-toggle" id="menuToggle" aria-label="Apri/chiudi menu"><span></span></button>
+          <button class="menu-toggle" id="menuToggle" aria-label="Apri menu" aria-controls="siteMenu" aria-expanded="false" aria-haspopup="dialog"><span></span></button>
         </div>
       </nav>
     </div>
   </header>
 
   <!-- Fullscreen Site Menu -->
-  <div class="sheet" id="siteMenu" role="dialog" aria-hidden="true" aria-modal="true" aria-label="menu sito">
+  <dialog class="sheet" id="siteMenu" aria-label="Menu sito">
     <div class="sheet__panel">
       <button class="sheet__close" id="sheetClose" type="button" aria-label="Chiudi menu">×</button>
       <div class="sheet__inner">
@@ -1700,7 +1768,7 @@ html.lang-it .desc--auto { display: none !important; }
         <a class="pill pill--accent sheet__cta" href="https://wa.me/393298252092?text=Ciao%2017%2F19%20Urban%20Bistrot%2C%20vorrei%20prenotare" target="_blank" rel="noopener">Prenota</a>
       </div>
     </div>
-  </div>
+  </dialog>
 
   <!-- Hero Section -->
   <section class="hero">
@@ -1762,7 +1830,7 @@ html.lang-it .desc--auto { display: none !important; }
 <div class="hero-right">
   <aside id="hours" class="card reveal" aria-label="Orari e Servizio">
     <div class="block-title">
-      <h3>Orari & Apertura</h3>
+      <h2>Orari & Apertura</h2>
       <span class="meta">Servizio</span>
     </div>
     <div class="time-cards">
@@ -1811,7 +1879,7 @@ html.lang-it .desc--auto { display: none !important; }
 
 
         <div id="about" class="card reveal">
-          <div class="block-title"><h3>Il locale</h3></div>
+          <div class="block-title"><h2>Il locale</h2></div>
           <p style="margin:0">17/19 è un bistrot con cucina contemporanea: si pranza e si cena, si passa per un caffè, si resta per cocktail, aperitivo e dopocena. Accogliamo anche eventi privati in uno spazio polifunzionale aperto a tutti.</p>
           <div class="hero-shortcuts">
             <a class="pill" href="#aperitivo">Aperitivo</a>
@@ -1828,7 +1896,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 <!-- Menu Section -->
   <section id="menu">
     <div class="container">
-      <div class="block-title" style="margin-bottom:6px"><h3>Il nostro menù</h3></div>
+      <div class="block-title" style="margin-bottom:6px"><h2>Il nostro menù</h2></div>
       <div id="menuCategoryNav" class="menu-jump" aria-label="Categorie menù"></div>
       <div id="menuAccordions" class="grid" style="gap:12px"></div>
     </div>
@@ -1837,7 +1905,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 <section id="aperitivo">
   <div class="container">
     <div class="block-title" style="margin-bottom:6px">
-      <h3>Formule Aperitivo</h3>
+      <h2>Formule Aperitivo</h2>
       <span class="meta">Perfette da condividere</span>
     </div>
 
@@ -1849,7 +1917,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Chips & Calice</h4>
+          <h3 class="deal-title">Chips & Calice</h3>
           <span class="deal-price">10&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1864,7 +1932,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Chips, frittini & Calice</h4>
+          <h3 class="deal-title">Chips, frittini & Calice</h3>
           <span class="deal-price">13&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1880,7 +1948,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Per due — Club & Calici</h4>
+          <h3 class="deal-title">Per due — Club & Calici</h3>
           <span class="deal-price">26&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1896,7 +1964,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Per due — Tagliere Veg & Calici</h4>
+          <h3 class="deal-title">Per due — Tagliere Veg & Calici</h3>
           <span class="deal-price">38&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1912,7 +1980,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Per due — Gran Tagliere & Calici</h4>
+          <h3 class="deal-title">Per due — Gran Tagliere & Calici</h3>
           <span class="deal-price">46&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1928,7 +1996,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </figure>
 
         <div class="deal-top">
-          <h4 class="deal-title">Mega per due — Tagliere & Bottiglia</h4>
+          <h3 class="deal-title">Mega per due — Tagliere & Bottiglia</h3>
           <span class="deal-price">55&nbsp;€</span>
         </div>
         <p class="deal-desc">
@@ -1946,20 +2014,20 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
 
 
-<!-- LightWidget WIDGET --><script src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe src="https://cdn.lightwidget.com/widgets/7e6a879b50645920bcae1d9dccaf9fc6.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
+<!-- LightWidget WIDGET --><script defer src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe title="Instagram di 17/19 Urban Bistrot" loading="lazy" src="https://cdn.lightwidget.com/widgets/7e6a879b50645920bcae1d9dccaf9fc6.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
   
   <!-- Private Events Section -->
   <section id="private">
     <div class="container">
       <div class="card reveal">
         <div class="block-title">
-          <h3>Eventi Privati</h3>
+          <h2>Eventi Privati</h2>
           <span class="meta">Location esclusiva</span>
         </div>
         <p>17/19 Urban Bistrot è la location perfetta per i tuoi eventi privati. Organizziamo con cura ogni dettaglio per rendere speciale la tua occasione.</p>
         
         <div class="private-events">
-          <h4>Che tipo di eventi organizziamo:</h4>
+          <h3>Che tipo di eventi organizziamo:</h3>
           <div class="private-events-grid">
             <span>🎂 Compleanni e feste private</span>
             <span>🎓 Feste di laurea</span>
@@ -1981,7 +2049,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
   <section id="contact">
     <div class="container grid grid-2">
       <div class="card reveal">
-        <div class="block-title"><h3>Contatti</h3></div>
+        <div class="block-title"><h2>Contatti</h2></div>
         <p><strong>Indirizzo</strong><br/>Via di Santa Costanza 17/19 – 00198 Roma</p>
         <p><strong>Prenotazioni</strong><br/>
           <span class="thefork-booking">
@@ -2001,7 +2069,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
       <div class="card reveal">
         <div class="block-title">
-          <h3>Dove siamo</h3>
+          <h2>Dove siamo</h2>
           <a class="pill pill--accent" href="https://maps.app.goo.gl/DH48FCh9wvF6mF8p6" target="_blank" rel="noopener">Apri su Google Maps</a>
         </div>
         <div class="map">
@@ -2018,7 +2086,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
   </footer>
 
   <!-- Photo Modal -->
-  <div class="modal" id="photoModal" aria-hidden="true" aria-modal="true" role="dialog">
+  <div class="modal" id="photoModal" aria-label="Foto del menù" aria-hidden="true" aria-modal="true" role="dialog">
     <div class="modal__body">
       <button class="modal__close" type="button" aria-label="Chiudi">×</button>
       <img id="modalPhoto" alt="Foto prodotto">
@@ -2063,12 +2131,17 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
     const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
     const slug = s => String(s || '').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-]/g, '');
     const UUID = () => crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).slice(2) + '-' + Date.now();
+    // Private browsing may disable storage. Keep navigation and the menu usable.
+    const prefs = {
+      get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch {} }
+    };
     const deviceId = (() => {
       const k = '1719-device';
-      let d = localStorage.getItem(k);
+      let d = prefs.get(k);
       if (!d) {
         d = UUID();
-        localStorage.setItem(k, d);
+        prefs.set(k, d);
       }
       return d;
     })();
@@ -2088,7 +2161,8 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
           io.unobserve(e.target);
         }
       });
-    }, { threshold: .14 });
+    }, { rootMargin: "48px 0px", threshold: 0 });
+    document.documentElement.classList.add('has-reveal');
     reveals.forEach(el => io.observe(el));
 
     // ===== HEADER SCROLL EFFECT =====
@@ -2107,16 +2181,27 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
     const toggleBtns = [document.getElementById('menuToggle'), document.getElementById('menuToggleD')].filter(Boolean);
 
     const openMenu = () => {
+      siteMenu.showModal();
       siteMenu.classList.add('active');
-      siteMenu.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('menu-open');
+      inner.scrollTop = 0;
+      toggleBtns.forEach(btn => btn.setAttribute('aria-expanded', 'true'));
+      document.documentElement.classList.add('menu-open');
     };
 
     const closeMenu = () => {
+      if (!siteMenu.open) return;
       siteMenu.classList.remove('active');
-      siteMenu.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('menu-open');
+      toggleBtns.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+      document.documentElement.classList.remove('menu-open');
+      siteMenu.close();
     };
+    siteMenu.addEventListener('cancel', e => {
+      e.preventDefault();
+      closeMenu();
+    });
+    matchMedia('(min-width: 980px)').addEventListener('change', e => {
+      if (e.matches) closeMenu();
+    });
 
     toggleBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -2135,51 +2220,9 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
     inner.addEventListener('click', (e) => e.stopPropagation());
 
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
-
     siteMenu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => setTimeout(closeMenu, 80));
+      a.addEventListener('click', closeMenu);
     });
-
-    // ===== EXTERNAL LINKS FIX =====
-    (function() {
-      document.querySelectorAll('a[href^="http"]').forEach(a => {
-        try {
-          const u = new URL(a.getAttribute('href'), location.href);
-          if (u.origin !== location.origin) {
-            a.setAttribute('target', '_blank');
-            a.setAttribute('rel', 'noopener');
-          }
-        } catch {}
-      });
-
-      document.addEventListener('click', function(e) {
-        const a = e.target.closest('a[href]');
-        if (!a) return;
-        
-        const href = a.getAttribute('href');
-        if (!href) return;
-        
-        if (href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:') || href.startsWith('javascript:')) return;
-        
-        let isExternal = false;
-        try {
-          isExternal = (new URL(href, location.href).origin !== location.origin);
-        } catch {}
-        
-        const openNewTab = isExternal || a.getAttribute('target') === '_blank';
-        if (openNewTab) {
-          e.preventDefault();
-          e.stopImmediatePropagation();
-          const win = window.open(href, '_blank');
-          if (!win) {
-            location.href = href;
-          }
-        }
-      }, true);
-    })();
 
     // ===== THEME MANAGEMENT =====
     const THEME_KEY = 'theme-1719';
@@ -2187,7 +2230,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
     function applyTheme(mode) {
       root.setAttribute('data-theme', mode);
-      localStorage.setItem(THEME_KEY, mode);
+      prefs.set(THEME_KEY, mode);
       paintThemeIcon(mode);
     }
 
@@ -2197,7 +2240,10 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       const svgMoon = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
       
       const icon = mode === 'auto' ? svgAuto : mode === 'light' ? svgSun : svgMoon;
-      document.querySelectorAll('#themeToggle, #themeToggleM').forEach(btn => btn.innerHTML = icon);
+      document.querySelectorAll('#themeToggle, #themeToggleM').forEach(btn => {
+        btn.innerHTML = icon;
+        btn.setAttribute('aria-label', 'Cambia tema, attuale ' + ({ auto: 'automatico', light: 'chiaro', dark: 'scuro' })[mode]);
+      });
     }
 
     function cycleTheme() {
@@ -2208,7 +2254,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
     document.getElementById('themeToggle')?.addEventListener('click', cycleTheme);
     document.getElementById('themeToggleM')?.addEventListener('click', cycleTheme);
-    applyTheme(localStorage.getItem(THEME_KEY) || 'auto');
+    applyTheme(prefs.get(THEME_KEY) || 'auto');
 
     // ===== TOAST MANAGEMENT =====
     const toast = document.getElementById('tipsToast');
@@ -2264,6 +2310,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       box.addEventListener('touchstart', e => {
         start = e.touches.length === 1 ? e.touches[0] : null;
       }, { passive: true });
+      box.addEventListener('touchcancel', () => { start = null; }, { passive: true });
       box.addEventListener('touchend', e => {
         if (!start) return;
         const dx = e.changedTouches[0].clientX - start.clientX;
@@ -3330,7 +3377,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         
         const sum = document.createElement('summary');
         sum.className = 'menu-sum';
-        sum.innerHTML = `<span class="badge" aria-hidden="true">${escapeHtml(cat.badge)}</span><span class="menu-sum__copy"><h3>${escapeHtml(cat.title)}</h3></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
+        sum.innerHTML = `<span class="badge" aria-hidden="true">${escapeHtml(cat.badge)}</span><span class="menu-sum__copy"><h3>${escapeHtml(cat.title).replaceAll('/', '/<wbr>')}</h3></span><svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>`;
         details.appendChild(sum);
 
         let categoryBtn = null;
@@ -3338,7 +3385,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
           categoryBtn = document.createElement('button');
           categoryBtn.type = 'button';
           categoryBtn.className = 'menu-jump__btn';
-          categoryBtn.textContent = menuCategoryLabel(cat.title);
+          categoryBtn.textContent = menuCategoryLabel(cat.title).replaceAll('/', '/\u200b');
           categoryBtn.setAttribute('aria-controls', details.id);
           categoryBtn.addEventListener('click', () => {
             const wasOpen = details.open;
@@ -3782,7 +3829,9 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       const modalCaption = document.getElementById('modalCaption');
       const modalClose = modal.querySelector('.modal__close');
       
-      function openModal(src, caption) {
+      let opener;
+      function openModal(src, caption, trigger) {
+        opener = trigger;
         // Show modal
         modal.classList.add('show');
         modal.setAttribute('aria-hidden', 'false');
@@ -3805,7 +3854,8 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         document.body.classList.remove('modal-open');
         
         // Reset content
-        modalImg.src = '';
+        modalImg.removeAttribute('src');
+        opener?.focus({ preventScroll: true });
         modalCaption.textContent = '';
       }
       
@@ -3817,7 +3867,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
           e.preventDefault();
           const src = btn.getAttribute('data-photo');
           const caption = btn.getAttribute('data-caption');
-          if (src) openModal(src, caption);
+          if (src) openModal(src, caption, btn);
           return;
         }
         
@@ -3836,8 +3886,12 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         }
       });
       
-      // Close button
-      modalClose.addEventListener('click', closeModal);
+      modal.addEventListener('keydown', e => {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          modalClose.focus();
+        }
+      });
     })();
 
     // ===== SMOOTH SCROLL =====
@@ -3849,7 +3903,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 64;
         const y = el.getBoundingClientRect().top + window.pageYOffset - (headerH + 8);
         
-        window.scrollTo({ top: y, behavior: 'smooth' });
+        window.scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       }
       
       document.querySelectorAll('a[href^="#"]').forEach(a => {
@@ -3870,6 +3924,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
     // ===== DETAILS ANIMATION =====
     (function() {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       function animateDetails(el) {
         if (!el) return;
         
@@ -3911,25 +3966,6 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       window.afterMenuRender = function() {
         document.querySelectorAll('details.menu-acc').forEach(animateDetails);
       };
-    })();
-
-    // ===== VIEWPORT UNIT FIX =====
-    (function() {
-      function setVH() {
-        const vh = window.innerHeight * 0.01;
-        document.documentElement.style.setProperty('--vh', `${vh}px`);
-      }
-      
-      setVH();
-      window.addEventListener('resize', setVH, { passive: true });
-      window.addEventListener('orientationchange', setVH);
-      
-      // Recalculate for mobile URL bar
-      let timeout;
-      window.addEventListener('scroll', function() {
-        clearTimeout(timeout);
-        timeout = setTimeout(setVH, 120);
-      }, { passive: true });
     })();
 
     // Global loader helpers

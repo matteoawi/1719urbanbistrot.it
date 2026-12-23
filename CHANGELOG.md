@@ -1,8 +1,10 @@
 # Changelog
 
-## 1.0.3-rc.1 — 2026-12-23 · Anteprima locale
+## 1.0.3 — 2026-12-23
 
 - Nuova copertina fotografica Sera adattata allo schermo, con accesso al menù, indicazioni e galleria scorrevole. Orari e descrizione del bistrot seguono la copertina.
+- Navigazione più stabile su tablet e PC, menu mobile utilizzabile anche in orizzontale, categorie e orari leggibili sugli schermi più piccoli.
+- Caricamento prioritario della foto iniziale e dei caratteri, loghi locali e caricamento differito del feed Instagram. Migliorata la navigazione da tastiera e con animazioni ridotte.
 
 ## 1.0.2 — 2026-12-23
 
