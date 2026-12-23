@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3-rc.1 — 2026-12-23 · Anteprima locale
+
+- Nuova copertina fotografica Sera adattata allo schermo, con accesso al menù, indicazioni e galleria scorrevole. Orari e descrizione del bistrot seguono la copertina.
+
 ## 1.0.2 — 2026-12-23
 
 - Remove the promotional text from the mobile menu, homepage and contact section. All four TheFork booking links remain available.
