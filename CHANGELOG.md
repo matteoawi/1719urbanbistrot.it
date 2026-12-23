@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.4 — 2026-12-23
+
+- Scorrimento più stabile. La barra di navigazione mantiene la stessa altezza e la copertina non si ridimensiona quando il browser mobile nasconde i comandi.
+- Le sezioni sono subito visibili e lo spazio per il feed Instagram è riservato prima del caricamento, per evitare spostamenti di eventi e contatti.
+
 ## 1.0.3 — 2026-12-23
 
 - Nuova copertina fotografica Sera adattata allo schermo, con accesso al menù, indicazioni e galleria scorrevole. Orari e descrizione del bistrot seguono la copertina.

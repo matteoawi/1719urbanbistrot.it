@@ -81,15 +81,13 @@
       left: 0;
       right: 0;
       background: transparent;
-      border-bottom: 0;
       z-index: 100;
-      transition: background-color .18s ease;
+      transition: background-color 140ms linear, box-shadow 140ms linear;
     }
 
     header.header--solid {
-      background: color-mix(in oklab, var(--bg) 85%, transparent);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: saturate(140%) blur(8px);
+      background-color: var(--bg);
+      box-shadow: inset 0 -1px var(--line);
     }
 
     nav {
@@ -459,15 +457,15 @@
       --cream: #f9f3e7;
       --edge: clamp(20px, 6.1vw, 144px);
       --gap: clamp(14px, 3.2vh, 38px);
-      --gap: clamp(14px, 3.2dvh, 38px);
+      --gap: clamp(14px, 3.2svh, 38px);
       position: relative;
       isolation: isolate;
       display: grid;
       grid-template-rows: 1fr auto;
       gap: var(--gap);
       min-height: 100vh;
+      /* Keep the same crop and document height when mobile browser controls collapse. */
       min-height: 100svh;
-      min-height: 100dvh;
       padding: calc(var(--header-h) + var(--gap)) var(--edge) max(var(--gap), env(safe-area-inset-bottom));
       background: #22150f;
       color: var(--cream);
@@ -506,7 +504,7 @@
     .hero-panel { align-self: center; }
     .hero-panel h1 {
       font: 500 min(14vw, 21vh, 260px)/.79 HeroSerif, Georgia, serif;
-      font-size: min(14vw, 21dvh, 260px);
+      font-size: min(14vw, 21svh, 260px);
       letter-spacing: -.04em;
       margin-left: -.035em;
     }
@@ -530,7 +528,7 @@
       border-radius: 2px;
       background: var(--cream);
       color: #271b12;
-      min-height: clamp(46px, 6dvh, 58px);
+      min-height: clamp(46px, 6svh, 58px);
       padding: 10px clamp(15px, 2vw, 28px);
       gap: 18px;
       font-weight: 700;
@@ -574,7 +572,11 @@
       .hero-photos img, .hero-track::before { transition: none; }
     }
 
-    /* Contrast only while the original transparent navigation covers the photo. */
+    /* Switch the foreground halfway through the background fade, in both directions. */
+    @media (prefers-reduced-motion: no-preference) {
+      header .nav-desktop a:not(.pill) { transition: color 0s 70ms, opacity 140ms linear; }
+      header .brand img { transition: filter 0s 70ms; }
+    }
     header:not(.header--solid) .nav-desktop a:not(.pill) { color: #fff; opacity: 1; }
     header:not(.header--solid) .brand img { filter: brightness(0) invert(1); }
     header .nav-desktop .pill { opacity: 1; }
@@ -604,7 +606,7 @@
     }
     @media (max-aspect-ratio: 1/1) {
       .hero-panel { align-self: end; }
-      .hero-panel h1 { font-size: min(26.5vw, 16.5vh); font-size: min(26.5vw, 16.5dvh); }
+      .hero-panel h1 { font-size: min(26.5vw, 16.5vh); font-size: min(26.5vw, 16.5svh); }
       .hero-photos img:first-child { object-position: 68% 50%; }
       .hero-photos::after {
         background:
@@ -614,7 +616,7 @@
     }
     @media (max-width: 660px) {
       .hero-view { --gap: clamp(12px, 2.7vh, 24px); }
-      @supports (height: 1dvh) { .hero-view { --gap: clamp(12px, 2.7dvh, 24px); } }
+      @supports (height: 1svh) { .hero-view { --gap: clamp(12px, 2.7svh, 24px); } }
       .hero-panel p { max-width: 20em; }
       .hero-rail { flex-direction: column-reverse; gap: 10px; align-items: stretch; }
       .hero-track { width: 24vw; }
@@ -624,7 +626,7 @@
     }
     @media (max-height: 560px) {
       .hero-view { --gap: 12px; }
-      .hero-panel h1 { font-size: min(14.5vw, 19vh); font-size: min(14.5vw, 19dvh); line-height: .9; }
+      .hero-panel h1 { font-size: min(14.5vw, 19vh); font-size: min(14.5vw, 19svh); line-height: .9; }
       .hero-panel i { display: inline; padding: 0; }
       .hero-panel p { margin: 12px 0; max-width: 30em; font-size: 15px; line-height: 1.3; }
       .hero-view .hero-menu-cta { min-height: 44px; }
@@ -640,7 +642,7 @@
     @media (max-height: 340px) {
       .hero-view { --gap: 7px; }
       .hero-panel p { margin: 7px 0; font-size: 14px; }
-      .hero-panel h1 { font-size: min(14vw, 16vh); font-size: min(14vw, 16dvh); }
+      .hero-panel h1 { font-size: min(14vw, 16vh); font-size: min(14vw, 16svh); }
     }
     @media (max-width: 360px) {
       .hero-view { --edge: 16px; }
@@ -848,8 +850,7 @@
       overflow-x: auto;
       padding: 6px 0 10px;
       margin-bottom: 4px;
-      background: color-mix(in oklab, var(--bg) 92%, transparent);
-      backdrop-filter: blur(10px);
+      background: var(--bg);
       scrollbar-width: none;
     }
 
@@ -1343,16 +1344,16 @@
       #gt_float_wrapper { left: 8px !important; }
     }
 
-    /* ===== REVEAL ANIMATIONS ===== */
-    .has-reveal .reveal:not(.active) { opacity: 0; transform: translateY(16px); }
-    .reveal {
-      transition: opacity .5s ease, transform .5s ease;
-    }
-
-    .reveal.active { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal { transition: none !important; }
+    /* The current Instagram grid is square with 220px of profile and footer.
+       Reserve its space until LightWidget supplies the measured inline height. */
+    .instagram-feed { container-type: inline-size; }
+    .lightwidget-widget {
+      display: block;
+      width: 100%;
+      height: calc(100vw + 220px);
+      height: calc(100cqw + 220px);
+      border: 0;
+      overflow: hidden;
     }
 
     /* ===== TOAST ===== */
@@ -1708,7 +1709,7 @@ html.lang-it .desc--auto { display: none !important; }
 
 
 </style>
-<meta name="site-version" content="1.0.3"></head>
+<meta name="site-version" content="1.0.4"></head>
 <body>
   <div class="gtranslate_wrapper"></div>
   <!-- Header -->
@@ -1828,7 +1829,7 @@ html.lang-it .desc--auto { display: none !important; }
   <div class="container grid grid-2 hero-info">
 
 <div class="hero-right">
-  <aside id="hours" class="card reveal" aria-label="Orari e Servizio">
+  <aside id="hours" class="card" aria-label="Orari e Servizio">
     <div class="block-title">
       <h2>Orari & Apertura</h2>
       <span class="meta">Servizio</span>
@@ -1878,7 +1879,7 @@ html.lang-it .desc--auto { display: none !important; }
 </div>
 
 
-        <div id="about" class="card reveal">
+        <div id="about" class="card">
           <div class="block-title"><h2>Il locale</h2></div>
           <p style="margin:0">17/19 è un bistrot con cucina contemporanea: si pranza e si cena, si passa per un caffè, si resta per cocktail, aperitivo e dopocena. Accogliamo anche eventi privati in uno spazio polifunzionale aperto a tutti.</p>
           <div class="hero-shortcuts">
@@ -2014,12 +2015,15 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
 
 
 
-<!-- LightWidget WIDGET --><script defer src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script><iframe title="Instagram di 17/19 Urban Bistrot" loading="lazy" src="https://cdn.lightwidget.com/widgets/7e6a879b50645920bcae1d9dccaf9fc6.html" scrolling="no" allowtransparency="true" class="lightwidget-widget" style="width:100%;border:0;overflow:hidden;"></iframe>
+  <div class="instagram-feed">
+    <script defer src="https://cdn.lightwidget.com/widgets/lightwidget.js"></script>
+    <iframe title="Instagram di 17/19 Urban Bistrot" loading="lazy" src="https://cdn.lightwidget.com/widgets/7e6a879b50645920bcae1d9dccaf9fc6.html" scrolling="no" allowtransparency="true" class="lightwidget-widget"></iframe>
+  </div>
   
   <!-- Private Events Section -->
   <section id="private">
     <div class="container">
-      <div class="card reveal">
+      <div class="card">
         <div class="block-title">
           <h2>Eventi Privati</h2>
           <span class="meta">Location esclusiva</span>
@@ -2048,7 +2052,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
   <!-- Contact Section -->
   <section id="contact">
     <div class="container grid grid-2">
-      <div class="card reveal">
+      <div class="card">
         <div class="block-title"><h2>Contatti</h2></div>
         <p><strong>Indirizzo</strong><br/>Via di Santa Costanza 17/19 – 00198 Roma</p>
         <p><strong>Prenotazioni</strong><br/>
@@ -2067,7 +2071,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         </p>
       </div>
 
-      <div class="card reveal">
+      <div class="card">
         <div class="block-title">
           <h2>Dove siamo</h2>
           <a class="pill pill--accent" href="https://maps.app.goo.gl/DH48FCh9wvF6mF8p6" target="_blank" rel="noopener">Apri su Google Maps</a>
@@ -2152,26 +2156,19 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       share: `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.83-4h0A3 3 0 0 0 18 8ZM6 14a3 3 0 1 0-2.83 4h0A3 3 0 0 0 6 14ZM18 16a3 3 0 1 0 2.83 4h0A3 3 0 0 0 18 16Z" fill="currentColor"/><path d="M8.59 13.51l6.82-3.02M8.59 16.49l6.82 3.02" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
     };
 
-    // ===== SCROLL REVEAL =====
-    const reveals = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('active');
-          io.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: "48px 0px", threshold: 0 });
-    document.documentElement.classList.add('has-reveal');
-    reveals.forEach(el => io.observe(el));
-
-    // ===== HEADER SCROLL EFFECT =====
+    // Separate thresholds prevent bouncing between themes on a small scroll reversal.
     const header = document.querySelector('header');
-    const onScroll = () => {
-      header.classList.toggle('header--solid', window.scrollY > 8);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    let headerSolid = false;
+    function updateHeader() {
+      const y = window.scrollY;
+      const solid = headerSolid ? y > 2 : y >= 48;
+      if (solid === headerSolid) return;
+      headerSolid = solid;
+      header.classList.toggle('header--solid', solid);
+    }
+    window.addEventListener('scroll', updateHeader, { passive: true });
+    window.addEventListener('pageshow', updateHeader);
+    updateHeader();
 
     // ===== FULLSCREEN MENU =====
     const siteMenu = document.getElementById('siteMenu');
@@ -3372,7 +3369,7 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
       menuData.forEach((cat, catIndex) => {
         // Main category accordion
         const details = document.createElement('details');
-        details.className = 'menu-acc menu-acc--category reveal';
+        details.className = 'menu-acc menu-acc--category';
         details.id = 'menu-' + (slug(cat.title || cat.badge || catIndex) || `cat-${catIndex}`);
         
         const sum = document.createElement('summary');
@@ -3549,7 +3546,6 @@ document.querySelectorAll('#aperitivo .deal-media img[data-src]').forEach(img=>{
         wrap.appendChild(details);
       });
 
-      document.querySelectorAll('.reveal:not(.active)').forEach(el => io.observe(el));
       if (window.afterMenuRender) window.afterMenuRender();
     }
     
