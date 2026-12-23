@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 — 2026-12-23
+
+- Rimossi i quattro pulsanti duplicati sotto “Il nostro menù”. Le categorie si aprono direttamente dalle rispettive righe, senza una barra fissa aggiuntiva.
+
 ## 1.0.4 — 2026-12-23
 
 - Scorrimento più stabile. La barra di navigazione mantiene la stessa altezza e la copertina non si ridimensiona quando il browser mobile nasconde i comandi.
